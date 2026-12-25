@@ -173,7 +173,7 @@ class IncusDeployTestCase(db_base.DbTestCase):
                                    task.driver.deploy.deploy, task)
             self.system.json = {'Actions': {}}
             self.assertRaisesRegex(exception.RedfishError,
-                                   'user.sushy-tools.rebuild',
+                                   'user.redfish.rebuild',
                                    task.driver.deploy.deploy, task)
 
     def _poll(self, state, reply):

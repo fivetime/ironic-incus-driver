@@ -58,7 +58,7 @@ Ironic 不连接 Incus，也不需要 Incus 的证书，用的仍是节点原有
 先在实例上打标记，允许它被重建。没有标记的实例一律拒绝，写在 profile 里不算：
 
 ```
-incus config set <实例> user.sushy-tools.rebuild=true
+incus config set <实例> user.redfish.rebuild=true
 incus config get <实例> volatile.uuid
 ```
 

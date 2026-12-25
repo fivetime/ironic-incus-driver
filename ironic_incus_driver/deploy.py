@@ -123,7 +123,7 @@ def _start(node, action, body):
     except KeyError:
         raise exception.RedfishError(error=_(
             'the system does not offer the action %s. Set '
-            'user.sushy-tools.rebuild=true on the Incus instance to allow '
+            'user.redfish.rebuild=true on the Incus instance to allow '
             'it, and check that sushy-tools is recent enough') % action)
     try:
         response = system._conn.post(target, data=body)
