@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ironic-incus-driver"
+version = "1.0.0"
+description = "Ironic hardware type that installs and erases Incus instances"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# ironic is not listed: the package is installed next to it, and pip must not
+# replace the ironic that is there
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/fivetime/ironic-incus-driver"
+
+[project.entry-points."ironic.hardware.types"]
+incus = "ironic_incus_driver.hardware:IncusHardware"
+
+[project.entry-points."ironic.hardware.interfaces.boot"]
+incus = "ironic_incus_driver.boot:IncusBoot"
+
+[project.entry-points."ironic.hardware.interfaces.deploy"]
+incus = "ironic_incus_driver.deploy:IncusDeploy"
+
+[project.entry-points."ironic.hardware.interfaces.management"]
+incus = "ironic_incus_driver.management:IncusManagement"
+
+[tool.setuptools]
+packages = ["ironic_incus_driver"]
